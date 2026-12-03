@@ -1,0 +1,14 @@
+.env
+.venv/
+.venv-check/
+.venv-local/
+.python/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.coverage
+reports/
+data/runtime/
+*.sqlite*
+*.faiss
+docker/wheelhouse/*.whl

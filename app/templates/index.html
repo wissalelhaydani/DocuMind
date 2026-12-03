@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocuMind AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <div class="login-cover">
+      <a class="brand" href="/"><span class="mark">D</span> DocuMind AI</a>
+      <p>Your knowledge.<br>Connected. Accessible.<br>Intelligent.</p>
+    </div>
+    <form id="login-form" class="login-form">
+      <h1>Sign in</h1>
+      <label>Work email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </main>
+  <div id="shell" class="shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#overview"><span class="mark">D</span> DocuMind AI</a>
+      <nav id="nav" aria-label="Workspace navigation">
+        <p>Workspace</p>
+        <a href="#overview">Overview</a><a href="#assistant">AI Assistant</a>
+        <a href="#knowledge">Knowledge Base</a><a href="#collections">Collections</a>
+        <p>Intelligence</p>
+        <a href="#analytics">RAG Analytics</a><a href="#evaluation">Evaluation</a><a href="#system">System Status</a>
+        <div id="admin-nav" hidden><p>Administration</p><a href="#users">Users</a><a href="#settings">Settings</a></div>
+      </nav>
+      <div class="sidebar-footer"><span id="profile"></span><button id="logout">Sign out</button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="toggle-nav" aria-label="Toggle navigation" aria-expanded="true">☰</button>
+        <span id="breadcrumb"></span>
+        <form id="global-search" role="search"><input aria-label="Search documents" name="query" placeholder="Search documents…"></form>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <dialog id="dialog"><form method="dialog"><button aria-label="Close preview">Close</button></form><div id="dialog-content"></div></dialog>
+</body>
+</html>
