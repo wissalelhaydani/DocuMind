@@ -1,6 +1,6 @@
 FROM python:3.12-slim AS dependencies
 RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH" PIP_DISABLE_PIP_VERSION_CHECK=1
+ENV PATH="/opt/venv/bin:$PATH" PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_DEFAULT_TIMEOUT=90 PIP_RETRIES=6
 COPY requirements.txt requirements-ml.txt /tmp/
 COPY docker/wheelhouse /tmp/wheels
 RUN --mount=type=cache,target=/root/.cache/pip \
