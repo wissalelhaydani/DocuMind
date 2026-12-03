@@ -6,10 +6,12 @@ COPY docker/wheelhouse /tmp/wheels
 RUN --mount=type=cache,target=/root/.cache/pip \
     if [ -f /tmp/wheels/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl ] && [ "$(uname -m)" = x86_64 ]; then \
         echo 'cb9a8ba8137ab24e36bf1742cb79a1294bd374db570f09fc15a5e1318160db4e  /tmp/wheels/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl' | sha256sum -c - && \
-        pip install --find-links=/tmp/wheels /tmp/wheels/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl; \
+        (pip install --no-index --find-links=/tmp/wheels /tmp/wheels/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl -r /tmp/requirements-ml.txt || \
+         pip install --find-links=/tmp/wheels /tmp/wheels/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl -r /tmp/requirements-ml.txt); \
     else \
-        pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0; \
-    fi && pip install --find-links=/tmp/wheels -r /tmp/requirements-ml.txt
+        pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 && \
+        pip install --find-links=/tmp/wheels -r /tmp/requirements-ml.txt; \
+    fi
 
 FROM python:3.12-slim
 ARG APP_VERSION=0.1.0

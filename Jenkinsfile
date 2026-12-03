@@ -47,7 +47,7 @@ pipeline {
                     & .venv/Scripts/python.exe -c "import sys; sys.exit(sys.version_info[:2] != (3, 12))"
                     if ($LASTEXITCODE) { throw 'The test environment must use Python 3.12.' }
                     $wheelArgs = @()
-                    if ($env:PYTHON_WHEEL_DIR) { $wheelArgs = @('--find-links', $env:PYTHON_WHEEL_DIR) }
+                    if ($env:PYTHON_WHEEL_DIR) { $wheelArgs = @('--no-index', '--find-links', $env:PYTHON_WHEEL_DIR) }
                     & .venv/Scripts/python.exe -m pip install @wheelArgs -r requirements-dev.txt
                     exit $LASTEXITCODE
                 '''
