@@ -1,0 +1,10 @@
+*
+!app/
+!app/**
+!wsgi.py
+!requirements.txt
+!requirements-ml.txt
+!docker/
+!docker/wheelhouse/
+!docker/wheelhouse/**
+**/__pycache__/

@@ -1,0 +1,10 @@
+IT Security Policy - Northline Systems (fictional / fictive)
+
+Screen lock
+Company laptops lock automatically after five minutes of inactivity. Manually lock the session when stepping away.
+
+Multi-factor authentication
+Staff must use a hardware security key to sign in to privileged company accounts. Request a spare key from IT.
+
+Device loss
+Report a missing laptop to the IT service desk within 30 minutes of discovery, even when full-disk encryption is enabled.

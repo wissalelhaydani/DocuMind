@@ -1,0 +1,13 @@
+services:
+  documind:
+    build: .
+    ports:
+      - "127.0.0.1:8092:5000"
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+    volumes:
+      - documind-data:/var/lib/documind
+volumes:
+  documind-data:

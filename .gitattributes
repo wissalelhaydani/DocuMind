@@ -1,0 +1,7 @@
+* text=auto
+*.pdf binary
+*.docx binary
+*.png binary
+*.woff2 binary
+Dockerfile text eol=lf
+Jenkinsfile text eol=lf

@@ -1,0 +1,650 @@
+[
+  {
+    "id": "remote-work-1",
+    "question": "How many days per week can eligible staff work remotely?",
+    "expected_answer": "Staff may work remotely up to two days per week. The allowance applies to eligible hybrid employees.",
+    "expected_phrase": "two",
+    "relevant_document_ids": [
+      "remote-work"
+    ],
+    "relevant_pages": [
+      1
+    ],
+    "relevant_sections": [],
+    "category": "remote-work",
+    "answerable": true
+  },
+  {
+    "id": "remote-work-2",
+    "question": "When must staff submit remote days for the following week?",
+    "expected_answer": "Submit remote days in the Team Calendar by Thursday noon for the following week, then ask your manager to approve.",
+    "expected_phrase": "Thursday noon",
+    "relevant_document_ids": [
+      "remote-work"
+    ],
+    "relevant_pages": [
+      2
+    ],
+    "relevant_sections": [],
+    "category": "remote-work",
+    "answerable": true
+  },
+  {
+    "id": "remote-work-3",
+    "question": "What are the core availability hours for remote staff?",
+    "expected_answer": "Remote staff must be reachable between 10:00 and 15:00 Casablanca time, except at lunch.",
+    "expected_phrase": "10:00",
+    "relevant_document_ids": [
+      "remote-work"
+    ],
+    "relevant_pages": [
+      3
+    ],
+    "relevant_sections": [],
+    "category": "remote-work",
+    "answerable": true
+  },
+  {
+    "id": "remote-work-gap",
+    "question": "Can employees claim reimbursement for a second home office?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "remote-work",
+    "answerable": false
+  },
+  {
+    "id": "employee-handbook-1",
+    "question": "When is the standard probation review?",
+    "expected_answer": "The standard probation review takes place after 90 calendar days. The manager records the decision with People Operations.",
+    "expected_phrase": "90",
+    "relevant_document_ids": [
+      "employee-handbook"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Probation"
+    ],
+    "category": "employee-handbook",
+    "answerable": true
+  },
+  {
+    "id": "employee-handbook-2",
+    "question": "How much paid learning time is available per year?",
+    "expected_answer": "Employees receive 24 hours of paid learning time per calendar year. Schedule learning time with your lead.",
+    "expected_phrase": "24",
+    "relevant_document_ids": [
+      "employee-handbook"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Learning"
+    ],
+    "category": "employee-handbook",
+    "answerable": true
+  },
+  {
+    "id": "employee-handbook-3",
+    "question": "When is the company directory updated?",
+    "expected_answer": "People Operations updates the company directory every Monday morning. Send corrections to the internal people team.",
+    "expected_phrase": "Monday",
+    "relevant_document_ids": [
+      "employee-handbook"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Directory"
+    ],
+    "category": "employee-handbook",
+    "answerable": true
+  },
+  {
+    "id": "employee-handbook-gap",
+    "question": "Which company stocks are offered to interns?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "employee-handbook",
+    "answerable": false
+  },
+  {
+    "id": "it-security-1",
+    "question": "How soon must an idle laptop lock?",
+    "expected_answer": "Company laptops lock automatically after five minutes of inactivity. Manually lock the session when stepping away.",
+    "expected_phrase": "five minutes",
+    "relevant_document_ids": [
+      "it-security"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "it-security",
+    "answerable": true
+  },
+  {
+    "id": "it-security-2",
+    "question": "What authentication device is required for privileged accounts?",
+    "expected_answer": "Staff must use a hardware security key to sign in to privileged company accounts. Request a spare key from IT.",
+    "expected_phrase": "hardware security key",
+    "relevant_document_ids": [
+      "it-security"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "it-security",
+    "answerable": true
+  },
+  {
+    "id": "it-security-3",
+    "question": "How quickly must someone report a missing laptop?",
+    "expected_answer": "Report a missing laptop to the IT service desk within 30 minutes of discovery, even when full-disk encryption is enabled.",
+    "expected_phrase": "30 minutes",
+    "relevant_document_ids": [
+      "it-security"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "it-security",
+    "answerable": true
+  },
+  {
+    "id": "it-security-gap",
+    "question": "Which antivirus vendor will the company use in 2032?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "it-security",
+    "answerable": false
+  },
+  {
+    "id": "incident-management-1",
+    "question": "Who opens the incident coordination channel?",
+    "expected_answer": "The on-call incident commander creates an incident channel in the internal messaging workspace.",
+    "expected_phrase": "incident commander",
+    "relevant_document_ids": [
+      "incident-management"
+    ],
+    "relevant_pages": [
+      1
+    ],
+    "relevant_sections": [],
+    "category": "incident-management",
+    "answerable": true
+  },
+  {
+    "id": "incident-management-2",
+    "question": "How often should teams post updates during a severity-one incident?",
+    "expected_answer": "Publish internal updates every 30 minutes during severity-one incidents. Include a time for the next update.",
+    "expected_phrase": "30 minutes",
+    "relevant_document_ids": [
+      "incident-management"
+    ],
+    "relevant_pages": [
+      2
+    ],
+    "relevant_sections": [],
+    "category": "incident-management",
+    "answerable": true
+  },
+  {
+    "id": "incident-management-3",
+    "question": "What is the deadline for a blameless incident review?",
+    "expected_answer": "Complete a blameless incident review within five working days after resolution.",
+    "expected_phrase": "five working days",
+    "relevant_document_ids": [
+      "incident-management"
+    ],
+    "relevant_pages": [
+      3
+    ],
+    "relevant_sections": [],
+    "category": "incident-management",
+    "answerable": true
+  },
+  {
+    "id": "incident-management-gap",
+    "question": "What is the direct phone number of the incident commander today?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "incident-management",
+    "answerable": false
+  },
+  {
+    "id": "development-1",
+    "question": "How many approvals are required for changes to shared service interfaces?",
+    "expected_answer": "A maintainer must obtain two independent approvals for changes to shared service interfaces.",
+    "expected_phrase": "two",
+    "relevant_document_ids": [
+      "development"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Review"
+    ],
+    "category": "development",
+    "answerable": true
+  },
+  {
+    "id": "development-2",
+    "question": "When should a feature branch without dependencies be removed?",
+    "expected_answer": "Delete feature branches after merge when they have no open dependencies. Use a fresh branch for follow-up changes.",
+    "expected_phrase": "after merge",
+    "relevant_document_ids": [
+      "development"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Branches"
+    ],
+    "category": "development",
+    "answerable": true
+  },
+  {
+    "id": "development-3",
+    "question": "What time does the Friday production deployment freeze begin?",
+    "expected_answer": "The regular production deployment freeze begins at 16:00 on Fridays. The on-call lead authorizes exceptions.",
+    "expected_phrase": "16:00",
+    "relevant_document_ids": [
+      "development"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Release freeze"
+    ],
+    "category": "development",
+    "answerable": true
+  },
+  {
+    "id": "development-gap",
+    "question": "Which features were approved for next year's product roadmap?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "development",
+    "answerable": false
+  },
+  {
+    "id": "privacy-1",
+    "question": "Combien de temps conserve-t-on les exports de diagnostic ?",
+    "expected_answer": "Les exports de diagnostic sont supprimés après sept jours. Le responsable de service confirme la suppression.",
+    "expected_phrase": "sept jours",
+    "relevant_document_ids": [
+      "privacy"
+    ],
+    "relevant_pages": [
+      1
+    ],
+    "relevant_sections": [],
+    "category": "privacy",
+    "answerable": true
+  },
+  {
+    "id": "privacy-2",
+    "question": "À quelle fréquence les accès sensibles sont-ils revus ?",
+    "expected_answer": "Les dossiers de données sensibles sont revus chaque trimestre par l'équipe de gouvernance.",
+    "expected_phrase": "trimestre",
+    "relevant_document_ids": [
+      "privacy"
+    ],
+    "relevant_pages": [
+      2
+    ],
+    "relevant_sections": [],
+    "category": "privacy",
+    "answerable": true
+  },
+  {
+    "id": "privacy-3",
+    "question": "Où enregistre-t-on les demandes d'accès aux données ?",
+    "expected_answer": "Les demandes d'accès aux données sont enregistrées dans le registre de confidentialité.",
+    "expected_phrase": "registre de confidentialité",
+    "relevant_document_ids": [
+      "privacy"
+    ],
+    "relevant_pages": [
+      3
+    ],
+    "relevant_sections": [],
+    "category": "privacy",
+    "answerable": true
+  },
+  {
+    "id": "privacy-gap",
+    "question": "Quel est le salaire du délégué à la protection des données ?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "privacy",
+    "answerable": false
+  },
+  {
+    "id": "onboarding-1",
+    "question": "When is the new-starter welcome session?",
+    "expected_answer": "New starters attend the welcome session at 09:30 on their first day. The session covers workplace access.",
+    "expected_phrase": "09:30",
+    "relevant_document_ids": [
+      "onboarding"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "onboarding",
+    "answerable": true
+  },
+  {
+    "id": "onboarding-2",
+    "question": "How often does the onboarding buddy check in?",
+    "expected_answer": "A designated onboarding buddy checks in twice weekly for the first month.",
+    "expected_phrase": "twice",
+    "relevant_document_ids": [
+      "onboarding"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "onboarding",
+    "answerable": true
+  },
+  {
+    "id": "onboarding-3",
+    "question": "Where do new hires collect a laptop and security key?",
+    "expected_answer": "Collect your laptop and security key at the IT counter on level 2. Bring your staff badge.",
+    "expected_phrase": "level 2",
+    "relevant_document_ids": [
+      "onboarding"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "onboarding",
+    "answerable": true
+  },
+  {
+    "id": "onboarding-gap",
+    "question": "What is the name of my assigned onboarding buddy?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "onboarding",
+    "answerable": false
+  },
+  {
+    "id": "leave-1",
+    "question": "Quel préavis faut-il pour un congé planifié de cinq jours ?",
+    "expected_answer": "Pour un congé planifié de cinq jours ou plus, soumettre une demande trois semaines à l'avance.",
+    "expected_phrase": "trois semaines",
+    "relevant_document_ids": [
+      "leave"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Préavis"
+    ],
+    "category": "leave",
+    "answerable": true
+  },
+  {
+    "id": "leave-2",
+    "question": "Qui valide les demandes de congé ?",
+    "expected_answer": "Le responsable direct valide les demandes de congé dans le portail RH.",
+    "expected_phrase": "responsable direct",
+    "relevant_document_ids": [
+      "leave"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Validation"
+    ],
+    "category": "leave",
+    "answerable": true
+  },
+  {
+    "id": "leave-3",
+    "question": "Quelle est la date limite d'utilisation des congés reportés ?",
+    "expected_answer": "Les jours de congé reportés doivent être pris avant le 31 mars de l'année suivante.",
+    "expected_phrase": "31 mars",
+    "relevant_document_ids": [
+      "leave"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Report"
+    ],
+    "category": "leave",
+    "answerable": true
+  },
+  {
+    "id": "leave-gap",
+    "question": "Quel est mon solde personnel de congés aujourd'hui ?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "leave",
+    "answerable": false
+  },
+  {
+    "id": "cloud-1",
+    "question": "How often are encrypted database backups taken?",
+    "expected_answer": "The infrastructure team runs automated encrypted database backups every night.",
+    "expected_phrase": "every night",
+    "relevant_document_ids": [
+      "cloud"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "cloud",
+    "answerable": true
+  },
+  {
+    "id": "cloud-2",
+    "question": "How often is a test restore required?",
+    "expected_answer": "Perform a test restore monthly in the recovery sandbox. Record measured recovery time.",
+    "expected_phrase": "monthly",
+    "relevant_document_ids": [
+      "cloud"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "cloud",
+    "answerable": true
+  },
+  {
+    "id": "cloud-3",
+    "question": "Which two ownership tags are required on cloud resources?",
+    "expected_answer": "Tag all managed cloud resources with a cost-center code and owning team before provisioning.",
+    "expected_phrase": "owning team",
+    "relevant_document_ids": [
+      "cloud"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "cloud",
+    "answerable": true
+  },
+  {
+    "id": "cloud-gap",
+    "question": "What is the production database password?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "cloud",
+    "answerable": false
+  },
+  {
+    "id": "expenses-1",
+    "question": "Quel délai s'applique au dépôt d'une note de frais ?",
+    "expected_answer": "Les notes de frais doivent être envoyées sous 15 jours après la dépense.",
+    "expected_phrase": "15 jours",
+    "relevant_document_ids": [
+      "expenses"
+    ],
+    "relevant_pages": [
+      1
+    ],
+    "relevant_sections": [],
+    "category": "expenses",
+    "answerable": true
+  },
+  {
+    "id": "expenses-2",
+    "question": "Quel est le plafond par repas en déplacement ?",
+    "expected_answer": "Le plafond de remboursement d'un repas en déplacement est de 180 MAD par personne.",
+    "expected_phrase": "180 MAD",
+    "relevant_document_ids": [
+      "expenses"
+    ],
+    "relevant_pages": [
+      2
+    ],
+    "relevant_sections": [],
+    "category": "expenses",
+    "answerable": true
+  },
+  {
+    "id": "expenses-3",
+    "question": "Quel justificatif est exigé au-delà de 50 MAD ?",
+    "expected_answer": "Une facture datée est exigée pour toute dépense supérieure à 50 MAD.",
+    "expected_phrase": "facture datée",
+    "relevant_document_ids": [
+      "expenses"
+    ],
+    "relevant_pages": [
+      3
+    ],
+    "relevant_sections": [],
+    "category": "expenses",
+    "answerable": true
+  },
+  {
+    "id": "expenses-gap",
+    "question": "Quels sont les numéros de la carte bancaire du service financier ?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "expenses",
+    "answerable": false
+  },
+  {
+    "id": "quality-1",
+    "question": "When must the regression suite run for a release candidate?",
+    "expected_answer": "Run the regression suite before promoting a release candidate to staging.",
+    "expected_phrase": "before",
+    "relevant_document_ids": [
+      "quality"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "quality",
+    "answerable": true
+  },
+  {
+    "id": "quality-2",
+    "question": "Who signs the acceptance checklist?",
+    "expected_answer": "A product owner signs off on the acceptance checklist before a public release.",
+    "expected_phrase": "product owner",
+    "relevant_document_ids": [
+      "quality"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "quality",
+    "answerable": true
+  },
+  {
+    "id": "quality-3",
+    "question": "When do QA staff triage newly reported defects?",
+    "expected_answer": "The QA team triages newly reported defects each Wednesday afternoon.",
+    "expected_phrase": "Wednesday",
+    "relevant_document_ids": [
+      "quality"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "quality",
+    "answerable": true
+  },
+  {
+    "id": "quality-gap",
+    "question": "What was the exact number of bugs open on a date in 2021?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "quality",
+    "answerable": false
+  },
+  {
+    "id": "continuity-1",
+    "question": "What is the recovery time target for the portal?",
+    "expected_answer": "The target recovery time for the internal service portal is four hours after disaster declaration.",
+    "expected_phrase": "four hours",
+    "relevant_document_ids": [
+      "continuity"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Recovery target"
+    ],
+    "category": "continuity",
+    "answerable": true
+  },
+  {
+    "id": "continuity-2",
+    "question": "How frequently are continuity exercises held?",
+    "expected_answer": "Continuity exercises take place twice a year. The continuity lead selects a different scenario for each drill.",
+    "expected_phrase": "twice",
+    "relevant_document_ids": [
+      "continuity"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Drills"
+    ],
+    "category": "continuity",
+    "answerable": true
+  },
+  {
+    "id": "continuity-3",
+    "question": "How should employees file urgent requests during a portal outage?",
+    "expected_answer": "If the service portal is unavailable, file urgent internal requests using the operations hotline.",
+    "expected_phrase": "operations hotline",
+    "relevant_document_ids": [
+      "continuity"
+    ],
+    "relevant_pages": [],
+    "relevant_sections": [
+      "Fallback"
+    ],
+    "category": "continuity",
+    "answerable": true
+  },
+  {
+    "id": "continuity-gap",
+    "question": "Which insurer covers the company headquarters?",
+    "expected_answer": null,
+    "expected_phrase": null,
+    "relevant_document_ids": [],
+    "relevant_pages": [],
+    "relevant_sections": [],
+    "category": "continuity",
+    "answerable": false
+  }
+]

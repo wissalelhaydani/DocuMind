@@ -1,0 +1,10 @@
+Cloud Infrastructure Guide - Northline Systems (fictional / fictive)
+
+Backups
+The infrastructure team runs automated encrypted database backups every night.
+
+Restores
+Perform a test restore monthly in the recovery sandbox. Record measured recovery time.
+
+Tagging
+Tag all managed cloud resources with a cost-center code and owning team before provisioning.

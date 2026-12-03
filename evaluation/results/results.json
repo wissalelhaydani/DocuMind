@@ -1,0 +1,22 @@
+{
+  "configuration": {
+    "dataset_size": 48,
+    "answerable": 36,
+    "embedding_model": null,
+    "generation": "skip",
+    "top_k": 4,
+    "threshold": 0.42
+  },
+  "metrics": {
+    "lexical": {
+      "recall_at_1": 0.8611111111111112,
+      "precision_at_1": 0.8611111111111112,
+      "recall_at_3": 0.9444444444444444,
+      "precision_at_3": 0.31481481481481477,
+      "recall_at_5": 0.9722222222222222,
+      "precision_at_5": 0.19444444444444445,
+      "mrr": 0.9123015873015873
+    }
+  },
+  "answers": []
+}
