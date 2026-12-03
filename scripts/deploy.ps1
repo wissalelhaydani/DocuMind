@@ -9,14 +9,18 @@ function Invoke-Docker {
     & docker @args
     if ($LASTEXITCODE -ne 0) { throw "Docker command failed: $($args[0])" }
 }
-$imageLabel = Invoke-Docker image inspect --format '{{index .Config.Labels "io.documind.application"}}' $Image
-if ($imageLabel -ne 'true') { throw 'The selected image does not belong to DocuMind.' }
+$imageData = (Invoke-Docker image inspect $Image | Out-String | ConvertFrom-Json)[0]
+if ($imageData.Config.Labels.'io.documind.application' -ne 'true') {
+    throw 'The selected image does not belong to DocuMind.'
+}
 $id = Invoke-Docker container ls -aq --filter "name=^/$Name$"
 $previousPort = $null
 if ($id) {
-    $label = Invoke-Docker container inspect --format '{{index .Config.Labels "io.documind.application"}}' $id
-    if ($label -ne 'true') { throw "Container $Name does not belong to DocuMind." }
-    $previousPort = Invoke-Docker container inspect --format '{{range (index .NetworkSettings.Ports "5000/tcp")}}{{.HostPort}}{{end}}' $id
+    $previous = (Invoke-Docker container inspect $id | Out-String | ConvertFrom-Json)[0]
+    if ($previous.Config.Labels.'io.documind.application' -ne 'true') {
+        throw "Container $Name does not belong to DocuMind."
+    }
+    $previousPort = $previous.NetworkSettings.Ports.'5000/tcp'.HostPort
 }
 $listener = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
 if ($listener -and $previousPort -ne [string]$Port) { throw "Port $Port is already in use." }

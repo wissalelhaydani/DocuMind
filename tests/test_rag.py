@@ -1,4 +1,5 @@
 from io import BytesIO
+from json import dumps
 from types import SimpleNamespace
 
 import fitz
@@ -79,12 +80,14 @@ def test_generation(app, monkeypatch, behavior, expected, mode):
         assert url.endswith("/api/chat") and timeout == 2 and not trust_env
         assert json["messages"][0]["content"] == SYSTEM_PROMPT
         assert "untrusted data" in SYSTEM_PROMPT
+        assert "citations" in json["format"]["properties"]
         assert question in json["messages"][1]["content"]
         if behavior == "timeout":
             raise httpx.ReadTimeout("timeout")
         if behavior == "offline":
             raise httpx.ConnectError("offline")
-        content = "Grounded [1]" if behavior == "valid" else "Fake [8]"
+        citations = [1] if behavior == "valid" else [1, 9999999]
+        content = dumps({"answer": "Grounded", "citations": citations})
         return httpx.Response(200, json={"message": {"content": content}}, request=httpx.Request("POST", url))
 
     monkeypatch.setattr(httpx, "post", fake_post)
