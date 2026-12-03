@@ -5,7 +5,7 @@
 1. Initialiser le compte et le corpus via `python -m scripts.seed_demo`, ou créer un compte puis importer `data/demo_documents/remote-work.pdf`.
 2. Se connecter, ouvrir **Overview** et **Knowledge Base**. Capturer la connexion, les KPI, le formulaire d'import, la ligne **Indexed** et l'aperçu des chunks.
 3. Ouvrir **AI Assistant**, choisir la collection **Northline Systems** et demander « How many days per week can eligible staff work remotely? ». Après apparition de la réponse, cliquer sur sa référence et capturer la réponse, le panneau **Source inspector**, la page et le passage.
-4. Demander « Quel est le plafond par repas en déplacement ? », puis « Quel est mon solde personnel de congés aujourd'hui ? ». Consigner le mode et la réponse observés.
+4. Demander « Quel est le plafond par repas en déplacement ? », puis « Can employees claim reimbursement for a second home office? ». Consigner le mode et la réponse observés. Cette dernière question a produit un refus lors de l'évaluation.
 5. Lancer une évaluation avec `--record`, actualiser le navigateur et capturer **RAG Analytics** et **Evaluation**. Capturer le terminal Pytest et la sortie du smoke test en gardant les identifiants locaux hors champ.
 
 ## Démonstration Jenkins

@@ -82,7 +82,8 @@ Local SQLite and a single web worker suit demos and small teams. A production ro
 ![DocuMind sign-in](docs/screenshots/login.png)
 
 [Overview](docs/screenshots/overview.png), [Knowledge Base](docs/screenshots/knowledge-base.png),
-[Assistant](docs/screenshots/assistant.png), [RAG Analytics](docs/screenshots/rag-analytics.png),
+[Document preview](docs/screenshots/document-preview.png), [Answer with citations](docs/screenshots/answer-with-citations.png),
+[RAG Analytics](docs/screenshots/rag-analytics.png),
 [Evaluation](docs/screenshots/evaluation.png), and [System Status](docs/screenshots/system.png).
 
 Use the [demo and capture guide](docs/portfolio.md) to reproduce the application and CI/CD flow. See the [academic compliance matrix](docs/academic-compliance.md) for the results observed in this workspace.
