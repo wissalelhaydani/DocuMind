@@ -15,6 +15,7 @@ pipeline {
         string(name: 'PYTHON_EXE', defaultValue: '', description: 'Optional absolute path to Python 3.12 on this node')
         string(name: 'PYTHON_WHEEL_DIR', defaultValue: '', description: 'Optional trusted Windows wheel cache on the agent')
         string(name: 'DOCKER_WHEEL_DIR', defaultValue: '', description: 'Optional trusted Linux wheel cache on the agent')
+        string(name: 'DOCKER_EXE', defaultValue: '', description: 'Optional path to the Docker Desktop CLI on this node')
         string(name: 'DEPLOY_ENV_FILE', defaultValue: '', description: 'Optional protected file on the agent')
     }
     environment { APP_VERSION = '0.1.0' }
@@ -32,6 +33,7 @@ pipeline {
                     env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(12)}"
                     env.IMAGE_REF = "${params.DOCKERHUB_USERNAME}/${params.DOCKER_IMAGE}:${env.IMAGE_TAG}"
                     env.CI_DOCKER_CONFIG = "${pwd(tmp: true)}/documind-docker-${env.BUILD_NUMBER}"
+                    env.DOCKER_HOST = 'npipe:////./pipe/dockerDesktopLinuxEngine'
                 }
             }
         }
@@ -65,8 +67,29 @@ pipeline {
         }
         stage('Docker Build') {
             steps {
+                script {
+                    def dockerDir = powershell(returnStdout: true, script: '''
+                        $ErrorActionPreference = 'Stop'
+                        $cli = $env:DOCKER_EXE
+                        if (-not $cli) { $cli = (Get-Command docker -ErrorAction SilentlyContinue).Source }
+                        if (-not $cli -and $env:PYTHON_EXE -match '^[A-Za-z]:[\\\\]Users[\\\\][^\\\\]+') {
+                            $cli = Join-Path $Matches[0] 'AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe'
+                        }
+                        if (-not $cli -or -not (Test-Path -LiteralPath $cli -PathType Leaf)) {
+                            throw 'Docker CLI not found under the Jenkins account. Set DOCKER_EXE to the installed CLI.'
+                        }
+                        Split-Path -LiteralPath $cli
+                    ''').trim()
+                    env.PATH = "${dockerDir};${env.PATH}"
+                    env.DOCUMIND_DOCKER_BIN = dockerDir
+                }
                 powershell '''
                     $ErrorActionPreference = 'Stop'
+                    $env:DOCKER_CONFIG = $env:CI_DOCKER_CONFIG
+                    New-Item -ItemType Directory -Force -Path $env:DOCKER_CONFIG | Out-Null
+                    $plugins = Join-Path (Split-Path -LiteralPath $env:DOCUMIND_DOCKER_BIN) 'cli-plugins'
+                    $dockerSettings = @{ cliPluginsExtraDirs = @($plugins) } | ConvertTo-Json
+                    [IO.File]::WriteAllText((Join-Path $env:DOCKER_CONFIG 'config.json'), $dockerSettings)
                     if ($env:DOCKER_WHEEL_DIR) {
                         Get-ChildItem -LiteralPath $env:DOCKER_WHEEL_DIR -Filter '*.whl' -File |
                             Copy-Item -Destination docker/wheelhouse/
@@ -76,6 +99,7 @@ pipeline {
                 '''
                 script {
                     env.LOCAL_IMAGE_ID = powershell(returnStdout: true, script: '''
+                        $env:DOCKER_CONFIG = $env:CI_DOCKER_CONFIG
                         docker image inspect --format '{{.Id}}' $env:IMAGE_REF
                         exit $LASTEXITCODE
                     ''').trim()
