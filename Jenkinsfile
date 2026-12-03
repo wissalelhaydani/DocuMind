@@ -113,7 +113,11 @@ pipeline {
                     powershell '''
                         $env:DOCKER_CONFIG = $env:CI_DOCKER_CONFIG
                         New-Item -ItemType Directory -Force -Path $env:DOCKER_CONFIG | Out-Null
-                        $env:REGISTRY_TOKEN | docker login --username $env:REGISTRY_USER --password-stdin
+                        if (-not $env:REGISTRY_TOKEN -or -not $env:REGISTRY_USER) {
+                            throw 'The Docker Hub credential must contain a username and an access token.'
+                        }
+                        $registryUser = $env:REGISTRY_USER.Trim()
+                        $env:REGISTRY_TOKEN.Trim() | docker login --username $registryUser --password-stdin
                         if ($LASTEXITCODE) { exit $LASTEXITCODE }
                         docker push $env:IMAGE_REF
                         exit $LASTEXITCODE
@@ -162,11 +166,13 @@ pipeline {
             powershell '''
                 $configDir = $env:CI_DOCKER_CONFIG
                 if ($configDir -and (Test-Path -LiteralPath $configDir)) {
-                    $env:DOCKER_CONFIG = $configDir
-                    docker logout | Out-Null
-                    $configFile = Join-Path $configDir 'config.json'
-                    if (Test-Path -LiteralPath $configFile) { Remove-Item -LiteralPath $configFile }
-                    Remove-Item -LiteralPath $configDir
+                    $configItem = Get-Item -LiteralPath $configDir
+                    $expectedDir = Join-Path "$($env:WORKSPACE)@tmp" "documind-docker-$env:BUILD_NUMBER"
+                    if ($configItem.FullName -ne [IO.Path]::GetFullPath($expectedDir) -or
+                        ($configItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                        throw 'Refusing to clean an unexpected Docker configuration directory.'
+                    }
+                    Remove-Item -LiteralPath $configItem.FullName -Recurse -Force -ErrorAction Stop
                 }
                 Write-Output "Image: $env:IMAGE_REF"
                 Write-Output "URL: http://127.0.0.1:$env:APP_PORT"
